@@ -1,0 +1,56 @@
+{
+  "outline_material_name": "MI_Booth_Outline",
+  "width_unit": "m",
+  "weld_tolerance": 0.0001,
+  "seam_tuck": 0.0,
+  "default_width": 0.0,
+  "exclude_slots": [
+    "MI_Booth_Eyelashes",
+    "MI_Booth_Eyes",
+    "MI_Booth_Glasses",
+    "EyeHighlight",
+    "Blush"
+  ],
+  "slots": {
+    "MI_Booth_Face": { "width": 0.08, "weight_r": 0.66667 },
+    "MI_Booth_Body": { "width": 0.12, "weight_r": 1.0 },
+    "MI_Booth_Hair": { "width": 0.12, "weight_r": 1.0 },
+    "MI_Booth_SkirtTwoSided": { "width": 0.09, "weight_r": 0.75 },
+    "MI_Booth_MetalTrim": { "width": 0.1, "weight_r": 0.83333 }
+  },
+  "mask_bone_prefixes": [
+    "Eyelid",
+    "EyeLid",
+    "Eye",
+    "Eyebrow",
+    "Brow",
+    "Lip",
+    "Mouth",
+    "Teeth",
+    "Tongue",
+    "Mabuta",
+    "Mayu",
+    "Kuchi",
+    "Shita",
+    "まぶた",
+    "眉",
+    "目",
+    "口",
+    "歯",
+    "舌",
+    "唇"
+  ],
+  "bone_mask_min_weight": 0.02,
+  "bone_mask_full_weight": 0.14,
+  "boundary_mask_slots": ["MI_Booth_Face", "MI_Booth_Body"],
+  "boundary_hop_ramp": [0.0, 0.0, 0.2, 0.6],
+  "exclude_small_islands": {
+    "enabled": true,
+    "slots": ["MI_Booth_Face"],
+    "max_verts": 45,
+    "bone_prefixes": ["Teeth", "Tongue", "Mouth", "Kuchi", "Shita", "歯", "舌", "口"]
+  },
+  "write_split_normals": true,
+  "write_vertex_color": true,
+  "color_attribute_name": "Attribute"
+}

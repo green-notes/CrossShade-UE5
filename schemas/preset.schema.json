@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/green-notes/CrossShade-UE5/main/schemas/preset.schema.json",
+  "title": "CrossShade-UE5 Material Preset",
+  "description": "Configuration schema for ue5/build_materials.py: defines target UE5 content paths, optional automated texture imports, zero-static-switch Master Material names (Surface, Masked, Visor, Outline), and Material Instance parameter overrides.",
+  "type": "object",
+  "required": ["material_dir", "materials"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference for editor validation and autocomplete."
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 2,
+      "description": "Preset schema revision (current: 2)."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the character or prop material preset."
+    },
+    "material_dir": {
+      "type": "string",
+      "pattern": "^/Game(/.*)?$",
+      "description": "Target Unreal Engine content path for Master Materials and Material Instances (must start with '/Game')."
+    },
+    "texture_dir": {
+      "type": "string",
+      "pattern": "^(|/Game(/.*)?)$",
+      "description": "Optional Unreal Engine content path used to resolve bare texture names and default destination for textures_to_import (must start with '/Game' when non-empty)."
+    },
+    "require_no_virtual_textures": {
+      "type": "boolean",
+      "default": true,
+      "description": "When true, fails the build if any bound UTexture2D has VirtualTextureStreaming=True (recommended for SM5/non-VT shipping targets; set false for Virtual Texture projects)."
+    },
+    "material_backend": {
+      "type": "string",
+      "enum": ["auto", "legacy", "substrate"],
+      "default": "auto",
+      "description": "Target UE5 material graph backend: 'auto' detects Substrate at runtime and builds native Substrate or Legacy DefaultLit/Unlit graphs accordingly, 'legacy' forces MSM_DefaultLit/MSM_Unlit (UE 5.0-5.6 / non-Substrate projects), and 'substrate' forces native UE 5.7+ Substrate graphs wired to MP_FRONT_MATERIAL."
+    },
+    "masters": {
+      "type": "object",
+      "description": "Optional custom asset names for the four zero-static-switch CrossShade Master Materials. Omitted entries fall back to canonical M_CrossShade_* defaults.",
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "type": "string",
+          "minLength": 1,
+          "default": "M_CrossShade_Surface",
+          "description": "Opaque DefaultLit stylized/hybrid-PBR Master Material asset name."
+        },
+        "toon": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Legacy alias for 'surface' (ignored if 'surface' is also provided)."
+        },
+        "masked": {
+          "type": "string",
+          "minLength": 1,
+          "default": "M_CrossShade_Masked",
+          "description": "Two-sided Masked DefaultLit Master Material asset name (alpha-clipped cutout and two-sided opaque cloth/capes)."
+        },
+        "outline": {
+          "type": "string",
+          "minLength": 1,
+          "default": "M_CrossShade_Outline",
+          "description": "Unlit Opaque backface inverted-hull outline Master Material asset name."
+        },
+        "visor": {
+          "type": "string",
+          "minLength": 1,
+          "default": "M_CrossShade_Visor",
+          "description": "Unlit Translucent upright Z-up spherical MatCap glass/visor Master Material asset name."
+        }
+      }
+    },
+    "detected_shaders": {
+      "type": "object",
+      "description": "Optional diagnostic map emitted by tools/extract_unity_mat_preset.py recording the detected Unity shader family per Material Instance.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "conversion_warnings": {
+      "type": "array",
+      "description": "Optional list of conversion warnings emitted by tools/extract_unity_mat_preset.py (normal-flip reminders, MRO packing hints, unsupported Unity features).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "textures_to_import": {
+      "type": "array",
+      "default": [],
+      "description": "Optional list of local image files to import into Unreal Engine via AssetImportTask before building Material Instances.",
+      "items": {
+        "$ref": "#/$defs/textureImportSpec"
+      }
+    },
+    "materials": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Map of Material Instance asset names (e.g. 'MI_Char_Body') to per-instance master role and texture/scalar/vector overrides.",
+      "additionalProperties": {
+        "oneOf": [
+          { "$ref": "#/$defs/surfaceMaterialSpec" },
+          { "$ref": "#/$defs/maskedMaterialSpec" },
+          { "$ref": "#/$defs/outlineMaterialSpec" },
+          { "$ref": "#/$defs/visorMaterialSpec" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "rgbaColor": {
+      "type": "array",
+      "description": "Linear-space RGBA 4-component vector [R, G, B, A] (converted from sRGB via IEC 61966-2-1).",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number"
+      }
+    },
+    "textureAssetRef": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bare texture asset name resolved under texture_dir (e.g. 'T_Char_Body_Bc') or absolute UE content path (e.g. '/Engine/EngineResources/WhiteSquareTexture')."
+    },
+    "textureImportSpec": {
+      "type": "object",
+      "required": ["source", "asset_name"],
+      "additionalProperties": false,
+      "description": "Single texture import entry processed by ue5/build_materials.py:_import_textures.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local filesystem path to the source PNG/TGA texture file."
+        },
+        "asset_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Target UE5 UTexture2D asset name (e.g. 'T_Char_Body_N')."
+        },
+        "destination_dir": {
+          "type": "string",
+          "pattern": "^/Game(/.*)?$",
+          "description": "Optional override for the UE5 destination directory (defaults to top-level texture_dir)."
+        },
+        "compression": {
+          "type": "string",
+          "minLength": 1,
+          "default": "TC_DEFAULT",
+          "description": "UE5 TextureCompressionSettings enum member name (e.g. 'TC_DEFAULT', 'TC_NORMALMAP', 'TC_MASKS', 'TC_BC7')."
+        },
+        "srgb": {
+          "type": "boolean",
+          "default": true,
+          "description": "True for BaseColor/Emissive/Ramp/MatCap textures; false for linear packed MRO and normal maps."
+        },
+        "lod_group": {
+          "type": "string",
+          "minLength": 1,
+          "default": "TEXTUREGROUP_CHARACTER",
+          "description": "UE5 TextureGroup enum member name (default: 'TEXTUREGROUP_CHARACTER')."
+        },
+        "flip_green_channel": {
+          "type": "boolean",
+          "description": "Optional UE5 UTexture2D flip_green_channel flag; set true when importing Unity OpenGL (+Y) normal maps directly without pre-flipping."
+        },
+        "clamp": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, sets address_x and address_y to TA_CLAMP (recommended for MatCap spheres and 1D toon ramps)."
+        }
+      }
+    },
+    "surfaceTextures": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Texture parameter bindings for M_CrossShade_Surface and M_CrossShade_Masked.",
+      "properties": {
+        "Bc": {
+          "$ref": "#/$defs/textureAssetRef",
+          "description": "Base color (albedo) sRGB texture (alpha channel drives OpacityMask on M_CrossShade_Masked)."
+        },
+        "MRO": {
+          "$ref": "#/$defs/textureAssetRef",
+          "description": "Linear packed PBR mask texture: R=Metallic, G=Roughness, B=Ambient Occlusion (enable via UseMRO=1.0)."
+        },
+        "N": {
+          "$ref": "#/$defs/textureAssetRef",
+          "description": "DirectX (-Y) tangent-space normal map (TC_NORMALMAP, srgb=false)."
+        },
+        "E": {
+          "$ref": "#/$defs/textureAssetRef",
+          "description": "Self-emission RGB sRGB texture."
+        },
+        "RampTex": {
+          "$ref": "#/$defs/textureAssetRef",
+          "description": "1D/2D toon shading ramp texture sampled when ShadingMode=0 (clamp recommended)."
+        },
+        "MatCap": {
+          "$ref": "#/$defs/textureAssetRef",
+          "description": "Spherical MatCap reflection texture sampled with upright Z-up view-space UVs (clamp recommended)."
+        }
+      }
+    },
+    "surfaceVectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Linear RGBA vector parameters for M_CrossShade_Surface and M_CrossShade_Masked.",
+      "properties": {
+        "TintColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Base color multiplier (default [1, 1, 1, 1])."
+        },
+        "ShadowColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Primary shadow tint in linear RGB (default [0.6231937, 0.6231937, 0.6231937, 1])."
+        },
+        "ShadowBorderColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Terminator border lift RGB for Multilayer Math (ShadingMode=1)."
+        },
+        "Shadow2ndColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Deep 2nd shadow band linear RGB for Multilayer Math (ShadingMode=1)."
+        },
+        "Shadow3rdColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Deepest 3rd shadow band linear RGB for Multilayer Math (ShadingMode=1, e.g. lilToon _Shadow3rdColor)."
+        },
+        "RimColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Fresnel rim light color in linear RGB."
+        },
+        "AntiRimColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Shadow-side Antipodean rim light color in linear RGB (e.g. UTS _Ap_RimLightColor)."
+        },
+        "MatCapColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Tint color multiplied onto sampled MatCap RGB."
+        },
+        "EmissionColor": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Linear RGB tint multiplied onto EmissiveTex * EmissionStrength."
+        },
+        "FallbackLightDir": {
+          "$ref": "#/$defs/rgbaColor",
+          "description": "Local-space fallback light direction transformed to world space when no SkyAtmosphere sun light is active."
+        }
+      }
+    },
+    "surfaceScalars": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Scalar parameters for M_CrossShade_Surface.",
+      "properties": {
+        "ShadingMode": {
+          "type": "number",
+          "description": "Dynamic shading curve selector: 0=TextureRamp, 1=MultilayerMath, 2=Wrapped, 3=Skin (RGB subsurface wrap), 5=Flat, 6=Realistic PBR, 7=Cloth (wrapped + velvet sheen)."
+        },
+        "PBRMix": {
+          "type": "number",
+          "description": "Deferred PBR blend factor in [0, 1] (0=pure stylized, 1=full UE5 Deferred PBR)."
+        },
+        "MetallicPBRBoost": {
+          "type": "number",
+          "description": "Additional PBRMix weight driven by effective Metallic (auto-promotes metallic trims into UE5 PBR)."
+        },
+        "UseMRO": {
+          "type": "number",
+          "description": "0.0 uses scalar MetallicValue/RoughnessValue and AO=1.0; 1.0 samples packed MRO texture."
+        },
+        "MetallicValue": {
+          "type": "number",
+          "description": "Fallback scalar Metallic in [0, 1] when UseMRO=0.0."
+        },
+        "RoughnessValue": {
+          "type": "number",
+          "description": "Fallback scalar Roughness in [0, 1] when UseMRO=0.0."
+        },
+        "MetallicScale": {
+          "type": "number",
+          "description": "Multiplier applied to MRO.R Metallic when UseMRO=1.0."
+        },
+        "RoughnessScale": {
+          "type": "number",
+          "description": "Multiplier applied to MRO.G Roughness when UseMRO=1.0."
+        },
+        "NormalStrength": {
+          "type": "number",
+          "description": "Tangent-space normal intensity (0.0 flattens to (0,0,1), 1.0 uses full normal map)."
+        },
+        "ShadowBorder": {
+          "type": "number",
+          "description": "Primary shadow step center in [0, 1] for ShadingMode=1."
+        },
+        "ShadowBlur": {
+          "type": "number",
+          "description": "Primary shadow feather width in [0, 1] for ShadingMode=1."
+        },
+        "ShadowStrength": {
+          "type": "number",
+          "description": "Overall shadow darkening strength in [0, 1]."
+        },
+        "Shadow2ndBorder": {
+          "type": "number",
+          "description": "2nd shadow band step center in [0, 1] for ShadingMode=1."
+        },
+        "Shadow2ndBlur": {
+          "type": "number",
+          "description": "2nd shadow band feather width in [0, 1] for ShadingMode=1."
+        },
+        "Shadow2ndStrength": {
+          "type": "number",
+          "description": "2nd shadow band blend strength in [0, 1] (0.0 disables 2nd band)."
+        },
+        "Shadow3rdBorder": {
+          "type": "number",
+          "description": "3rd shadow band step center in [0, 1] for ShadingMode=1."
+        },
+        "Shadow3rdBlur": {
+          "type": "number",
+          "description": "3rd shadow band feather width in [0, 1] for ShadingMode=1."
+        },
+        "Shadow3rdStrength": {
+          "type": "number",
+          "description": "3rd shadow band blend strength in [0, 1] (0.0 disables 3rd band)."
+        },
+        "UsePreStepAO": {
+          "type": "number",
+          "description": "1.0 applies MRO.B AO before the toon step; 0.0 skips pre-step AO."
+        },
+        "AOShiftMin": {
+          "type": "number",
+          "description": "Lower remap bound for pre-step AO."
+        },
+        "AOShiftMax": {
+          "type": "number",
+          "description": "Upper remap bound for pre-step AO."
+        },
+        "RampOffset": {
+          "type": "number",
+          "description": "Horizontal U offset added when sampling RampTex in ShadingMode=0."
+        },
+        "WrappedWrap": {
+          "type": "number",
+          "description": "Half-Lambert wrap factor (>= 0) for ShadingMode=2 (Wrapped diffuse)."
+        },
+        "WrappedGradStart": {
+          "type": "number",
+          "description": "Lower smoothstep threshold for ShadingMode=2."
+        },
+        "WrappedGradEnd": {
+          "type": "number",
+          "description": "Upper smoothstep threshold for ShadingMode=2."
+        },
+        "RimStrength": {
+          "type": "number",
+          "description": "Fresnel rim lighting intensity (>= 0)."
+        },
+        "RimWidth": {
+          "type": "number",
+          "description": "Fresnel rim coverage width in [0, 1]."
+        },
+        "RimSharpness": {
+          "type": "number",
+          "description": "Fresnel rim edge sharpness in [0, 1] (1.0=hard cel rim, 0.0=soft grazing glow)."
+        },
+        "RimLightMask": {
+          "type": "number",
+          "description": "Directional key-light masking of rim in [0, 1] (0=all-around rim, 1=lit side only)."
+        },
+        "AntiRimStrength": {
+          "type": "number",
+          "description": "Shadow-side Antipodean rim lighting intensity (>= 0; 0.0 disables)."
+        },
+        "MatCapAdd": {
+          "type": "number",
+          "description": "Additive spherical MatCap reflection weight (>= 0)."
+        },
+        "MatCapMultiply": {
+          "type": "number",
+          "description": "Multiplicative spherical MatCap albedo tint weight in [0, 1]."
+        },
+        "MatCapReplace": {
+          "type": "number",
+          "description": "Opaque spherical MatCap albedo replacement weight in [0, 1]."
+        },
+        "EmissionStrength": {
+          "type": "number",
+          "description": "Self-emission intensity multiplier (>= 0)."
+        },
+        "LightColorTintStrength": {
+          "type": "number",
+          "description": "Peak-normalized SkyAtmosphere sun color tint weight in [0, 1]."
+        },
+        "OverallBrightness": {
+          "type": "number",
+          "description": "Overall stylized diffuse brightness multiplier."
+        }
+      }
+    },
+    "maskedScalars": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Scalar parameters for M_CrossShade_Masked (all surface scalars plus AlphaCutoff).",
+      "properties": {
+        "ShadingMode": { "type": "number" },
+        "PBRMix": { "type": "number" },
+        "MetallicPBRBoost": { "type": "number" },
+        "UseMRO": { "type": "number" },
+        "MetallicValue": { "type": "number" },
+        "RoughnessValue": { "type": "number" },
+        "MetallicScale": { "type": "number" },
+        "RoughnessScale": { "type": "number" },
+        "NormalStrength": { "type": "number" },
+        "ShadowBorder": { "type": "number" },
+        "ShadowBlur": { "type": "number" },
+        "ShadowStrength": { "type": "number" },
+        "Shadow2ndBorder": { "type": "number" },
+        "Shadow2ndBlur": { "type": "number" },
+        "Shadow2ndStrength": { "type": "number" },
+        "Shadow3rdBorder": { "type": "number" },
+        "Shadow3rdBlur": { "type": "number" },
+        "Shadow3rdStrength": { "type": "number" },
+        "UsePreStepAO": { "type": "number" },
+        "AOShiftMin": { "type": "number" },
+        "AOShiftMax": { "type": "number" },
+        "RampOffset": { "type": "number" },
+        "WrappedWrap": { "type": "number" },
+        "WrappedGradStart": { "type": "number" },
+        "WrappedGradEnd": { "type": "number" },
+        "RimStrength": { "type": "number" },
+        "RimWidth": { "type": "number" },
+        "RimSharpness": { "type": "number" },
+        "RimLightMask": { "type": "number" },
+        "AntiRimStrength": { "type": "number" },
+        "MatCapAdd": { "type": "number" },
+        "MatCapMultiply": { "type": "number" },
+        "MatCapReplace": { "type": "number" },
+        "EmissionStrength": { "type": "number" },
+        "LightColorTintStrength": { "type": "number" },
+        "OverallBrightness": { "type": "number" },
+        "AlphaCutoff": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.5,
+          "description": "Per-instance alpha-clip threshold via (Bc.A - AlphaCutoff) + 0.5 -> OpacityMask. Use ~0.4-0.5 for cutout eyelashes/hair cards, or 0.0 for two-sided opaque cloth/capes."
+        }
+      }
+    },
+    "surfaceMaterialSpec": {
+      "type": "object",
+      "required": ["master"],
+      "additionalProperties": false,
+      "description": "Material Instance specification inheriting from M_CrossShade_Surface (Opaque DefaultLit).",
+      "properties": {
+        "master": {
+          "type": "string",
+          "enum": ["surface", "toon"],
+          "description": "Master Material role ('surface', or legacy alias 'toon')."
+        },
+        "textures": { "$ref": "#/$defs/surfaceTextures" },
+        "scalars": { "$ref": "#/$defs/surfaceScalars" },
+        "vectors": { "$ref": "#/$defs/surfaceVectors" }
+      }
+    },
+    "maskedMaterialSpec": {
+      "type": "object",
+      "required": ["master"],
+      "additionalProperties": false,
+      "description": "Material Instance specification inheriting from M_CrossShade_Masked (Two-Sided Masked DefaultLit).",
+      "properties": {
+        "master": {
+          "const": "masked",
+          "description": "Master Material role ('masked')."
+        },
+        "textures": { "$ref": "#/$defs/surfaceTextures" },
+        "scalars": { "$ref": "#/$defs/maskedScalars" },
+        "vectors": { "$ref": "#/$defs/surfaceVectors" }
+      }
+    },
+    "outlineMaterialSpec": {
+      "type": "object",
+      "required": ["master"],
+      "additionalProperties": false,
+      "description": "Material Instance specification inheriting from M_CrossShade_Outline (Unlit Opaque inverted-hull ink).",
+      "properties": {
+        "master": {
+          "const": "outline",
+          "description": "Master Material role ('outline')."
+        },
+        "textures": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Bc": {
+              "$ref": "#/$defs/textureAssetRef",
+              "description": "Base color texture sampled when OutlineTintMix > 0."
+            }
+          }
+        },
+        "scalars": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "OutlineTintMix": {
+              "type": "number",
+              "description": "Blend factor in [0, 1] from solid OutlineColor (0) to darkened BaseColor ink (1)."
+            },
+            "OutlineTintDarken": {
+              "type": "number",
+              "description": "Multiplier in [0, 1] applied to BaseColor when OutlineTintMix > 0 (default 0.35)."
+            },
+            "OutlineEmission": {
+              "type": "number",
+              "description": "Additional emissive glow boost (>= 0) for neon/glowing outlines."
+            }
+          }
+        },
+        "vectors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "OutlineColor": {
+              "$ref": "#/$defs/rgbaColor",
+              "description": "Solid outline ink color in linear RGBA."
+            }
+          }
+        }
+      }
+    },
+    "visorMaterialSpec": {
+      "type": "object",
+      "required": ["master"],
+      "additionalProperties": false,
+      "description": "Material Instance specification inheriting from M_CrossShade_Visor (Unlit Translucent upright MatCap glass).",
+      "properties": {
+        "master": {
+          "const": "visor",
+          "description": "Master Material role ('visor')."
+        },
+        "textures": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "Bc": {
+              "$ref": "#/$defs/textureAssetRef",
+              "description": "Base glass/visor tint texture."
+            },
+            "MatCap": {
+              "$ref": "#/$defs/textureAssetRef",
+              "description": "Upright Z-up spherical MatCap reflection texture (clamp recommended)."
+            }
+          }
+        },
+        "scalars": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "OpacityVal": {
+              "type": "number",
+              "description": "Translucent opacity scalar in [0, 1]."
+            },
+            "MatCapAddToLight": {
+              "type": "number",
+              "description": "Additive MatCap reflection intensity (>= 0)."
+            },
+            "FresnelRimStrength": {
+              "type": "number",
+              "description": "Grazing Fresnel rim glow strength (>= 0)."
+            },
+            "OverallBrightness": {
+              "type": "number",
+              "description": "Base color brightness multiplier."
+            }
+          }
+        },
+        "vectors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "TintColor": {
+              "$ref": "#/$defs/rgbaColor",
+              "description": "Base visor tint color in linear RGBA."
+            },
+            "FresnelColor": {
+              "$ref": "#/$defs/rgbaColor",
+              "description": "Fresnel grazing edge highlight color in linear RGBA."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_Name: LilToonHair
+  m_Shader: {fileID: 4800000, guid: efa77a80ca0344749b4f19fdd5891cbe, type: 3}
+  m_ValidKeywords: []
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 20000000000000000000000000000001, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShadowBorderMask:
+        m_Texture: {fileID: 2800000, guid: 20000000000000000000000000000002, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MatCapTex:
+        m_Texture: {fileID: 2800000, guid: 20000000000000000000000000000003, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints:
+    - _lilToonVersion: 40
+    - _TransparentMode: 0
+    - _UseShadow: 1
+    - _UseRim: 1
+    - _UseMatCap: 1
+    - _MatCapBlendMode: 1
+    - _UseOutline: 0
+    - _OutlineLitApplyTex: 1
+    m_Floats:
+    - _AsUnlit: 0.0
+    - _ShadowBorder: 0.48
+    - _ShadowBlur: 0.14
+    - _ShadowStrength: 1.0
+    - _ShadowBorderRange: 0.08
+    - _Shadow2ndBorder: 0.18
+    - _Shadow2ndBlur: 0.12
+    - _ShadowPostAO: 0
+    - _RimBorder: 0.55
+    - _RimBlur: 0.2
+    - _RimFresnelPower: 3.0
+    - _RimEnableLighting: 1.0
+    - _MatCapBlend: 0.35
+    - _OutlineWidth: 0.14
+    m_Colors:
+    - _Color: {r: 0.96, g: 0.98, b: 1.0, a: 1.0}
+    - _ShadowColor: {r: 0.68, g: 0.72, b: 0.86, a: 1.0}
+    - _ShadowBorderColor: {r: 0.88, g: 0.42, b: 0.38, a: 1.0}
+    - _Shadow2ndColor: {r: 0.42, g: 0.44, b: 0.62, a: 0.5}
+    - _ShadowAOShift: {r: 2.0, g: -0.5, b: 1.0, a: 0.0}
+    - _RimColor: {r: 0.95, g: 0.97, b: 1.0, a: 0.45}
+    - _MatCapColor: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    - _OutlineColor: {r: 0.05, g: 0.05, b: 0.07, a: 1.0}

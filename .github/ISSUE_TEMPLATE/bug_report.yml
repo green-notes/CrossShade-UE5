@@ -1,0 +1,114 @@
+name: Bug Report
+description: Report a bug in CrossShade-UE5 shaders, Blender outlines, or CLI tools
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! **English and Japanese (英語・日本語 OK)** reports are both welcome. Please include only clean-room reproduction details (no proprietary shader source code, paid avatars, or game files).
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - "UE 5 (5.0–5.9) Material Builder / HLSL / Substrate (ue5/build_materials.py, ue5/hlsl/)"
+        - "Unity .mat Preset Extractor (tools/extract_unity_mat_preset.py)"
+        - "Blender Inverted-Hull Outline Builder (blender/build_inverted_hull_outline.py)"
+        - "MRO Packer / Normal Flipper (tools/pack_mro.py)"
+        - "SM5 Cook Auditor (tools/audit_cooked_sm5.py)"
+        - "Documentation / Examples"
+    validations:
+      required: true
+
+  - type: input
+    id: ue5_version
+    attributes:
+      label: Unreal Engine Version
+      description: Exact UE5 version (if applicable).
+      placeholder: "e.g. Unreal Engine 5.9.0 (Substrate ON) / Unreal Engine 5.4.4 (PCD3D_SM5)"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: material_backend
+    attributes:
+      label: Material Backend
+      description: Legacy shading models or Native UE 5.7–5.9 Substrate (`r.Substrate`).
+      options:
+        - "Legacy (MSM_DefaultLit / MSM_Unlit, r.Substrate=0)"
+        - "Substrate (UE 5.7–5.9 Native BSDF / MP_FRONT_MATERIAL, r.Substrate=1)"
+        - "Auto (default)"
+        - "N/A (CLI / Blender only)"
+    validations:
+      required: false
+
+  - type: input
+    id: blender_version
+    attributes:
+      label: Blender Version
+      description: Exact Blender version (if applicable).
+      placeholder: "e.g. Blender 5.2.3 LTS / Blender 4.2"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rhi_shader_model
+    attributes:
+      label: Target RHI / Shader Model
+      description: Graphics RHI and shader format targeted during cooking or runtime.
+      options:
+        - "DX12 (PCD3D_SM5)"
+        - "DX11 (PCD3D_SM5)"
+        - "DX12 (PCD3D_SM6)"
+        - "Vulkan / Other"
+        - "N/A (CLI / Blender only)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source_shader
+    attributes:
+      label: Source Unity / VRChat Shader
+      description: Which Unity shader generated the input `.mat` file (if applicable).
+      options:
+        - "Poiyomi Toon 9.3 / 10.x"
+        - "lilToon"
+        - "UTS2 / UTS3 (Unity-Chan Toon Shader)"
+        - "Silent's Cel Shading Shader (SCSS)"
+        - "Mochie Uber / Mochie Standard"
+        - "Unity Standard / URP Lit"
+        - "Other / Manual JSON Preset"
+        - "N/A"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Clear description of the bug, expected behavior, and actual behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact CLI commands or Unreal/Blender steps to reproduce the issue.
+      placeholder: |
+        1. Run `python tools/extract_unity_mat_preset.py ...`
+        2. Run `UnrealEditor-Cmd.exe ...`
+        3. Observe error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Preset JSON / Minimal `.mat` Snippet / Cook or Audit Log
+      description: Paste a minimal sanitized preset snippet, `.mat` property excerpt, or log output (omit local credentials or proprietary files).
+      render: text
+    validations:
+      required: false

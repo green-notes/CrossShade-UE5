@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "description": "Masked cutout & two-sided cloth preset (M_CrossShade_Masked: alpha-clipped eyelashes/hair cards with AlphaCutoff=0.45 and two-sided opaque cape with AlphaCutoff=0.0).",
+  "material_dir": "/Game/Characters/StylizedHero/Materials",
+  "texture_dir": "/Game/Characters/StylizedHero/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "masked": "M_CrossShade_Masked",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Char_EyelashesCutout": {
+      "master": "masked",
+      "textures": {
+        "Bc": "T_Char_Lashes_Bc"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "AlphaCutoff": 0.45,
+        "UseMRO": 0.0,
+        "PBRMix": 0.05,
+        "ShadowBorder": 0.3,
+        "ShadowBlur": 0.25,
+        "ShadowStrength": 1.0,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.55, 0.55, 0.65, 1.0],
+        "ShadowBorderColor": [0.65, 0.60, 0.65, 1.0]
+      }
+    },
+    "MI_Char_HairCardsCutout": {
+      "master": "masked",
+      "textures": {
+        "Bc": "T_Char_HairCards_Bc",
+        "MRO": "T_Char_HairCards_MRO",
+        "N": "T_Char_HairCards_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "AlphaCutoff": 0.45,
+        "UseMRO": 1.0,
+        "PBRMix": 0.1,
+        "ShadowBorder": 0.279,
+        "ShadowBlur": 0.359,
+        "ShadowStrength": 1.0,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.3,
+        "AOShiftMax": 1.0,
+        "RimStrength": 0.2,
+        "RimWidth": 0.35,
+        "RimSharpness": 0.65,
+        "RimLightMask": 0.75,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.58, 0.60, 0.68, 1.0],
+        "ShadowBorderColor": [0.72, 0.65, 0.62, 1.0],
+        "RimColor": [1.0, 0.96, 0.88, 1.0]
+      }
+    },
+    "MI_Char_CapeTwoSided": {
+      "master": "masked",
+      "textures": {
+        "Bc": "T_Char_Cape_Bc",
+        "N": "T_Char_Cape_N"
+      },
+      "scalars": {
+        "ShadingMode": 5.0,
+        "AlphaCutoff": 0.0,
+        "UseMRO": 0.0,
+        "NormalStrength": 0.5,
+        "PBRMix": 0.08,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "description": "Wrapped soft-fur (ShadingMode=2) + TextureRamp anime (ShadingMode=0) + base-tinted outline preset.",
+  "material_dir": "/Game/Characters/StylizedPlush/Materials",
+  "texture_dir": "/Game/Characters/StylizedPlush/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Plush_WrappedFur": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Plush_Fur_Bc",
+        "MRO": "T_Plush_Fur_MRO",
+        "N": "T_Plush_Fur_N"
+      },
+      "scalars": {
+        "ShadingMode": 2.0,
+        "UseMRO": 1.0,
+        "PBRMix": 0.18,
+        "ShadowStrength": 0.85,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.25,
+        "AOShiftMax": 1.0,
+        "WrappedWrap": 0.85,
+        "WrappedGradStart": 0.05,
+        "WrappedGradEnd": 0.65,
+        "RimStrength": 0.22,
+        "RimWidth": 0.55,
+        "RimSharpness": 0.2,
+        "OverallBrightness": 1.04
+      },
+      "vectors": {
+        "ShadowColor": [0.48, 0.52, 0.68, 1.0],
+        "RimColor": [1.0, 0.98, 0.92, 1.0]
+      }
+    },
+    "MI_Plush_RampArmor": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Plush_Armor_Bc",
+        "RampTex": "T_Plush_ToonRamp"
+      },
+      "scalars": {
+        "ShadingMode": 0.0,
+        "UseMRO": 0.0,
+        "MetallicValue": 0.0,
+        "RoughnessValue": 0.45,
+        "PBRMix": 0.1,
+        "UsePreStepAO": 0.0,
+        "RampOffset": 0.02,
+        "ShadowStrength": 1.0,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "ShadowColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    "MI_Plush_TintedOutline": {
+      "master": "outline",
+      "textures": {
+        "Bc": "T_Plush_Fur_Bc"
+      },
+      "scalars": {
+        "OutlineTintMix": 0.85,
+        "OutlineTintDarken": 0.28,
+        "OutlineEmission": 0.0
+      },
+      "vectors": {
+        "OutlineColor": [0.02, 0.02, 0.04, 1.0]
+      }
+    }
+  }
+}

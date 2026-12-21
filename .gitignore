@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Blender
+*.blend
+*.blend1
+*.blend2
+
+# 3D & Texture Exports
+*.fbx
+*.obj
+*.glb
+*.gltf
+*.png
+*.tga
+*.dds
+*.psd
+!docs/images/*.png
+
+# Unreal Engine 5 Build & Cook Artifacts
+Saved/
+Intermediate/
+DerivedDataCache/
+Binaries/
+*.uasset
+*.uexp
+*.ubulk
+*.uptnl
+*.pak
+*.utoc
+*.ucas
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

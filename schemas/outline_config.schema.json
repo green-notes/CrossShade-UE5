@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/green-notes/CrossShade-UE5/main/schemas/outline_config.schema.json",
+  "title": "CrossShade-UE5 Blender Inverted-Hull Outline Config",
+  "description": "Configuration schema for blender/build_inverted_hull_outline.py: controls per-slot outline widths, unit scaling (cm vs m), UV-seam normal welding, bone-weight facial masking, open-boundary BFS attenuation, and disconnected interior island filtering.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference for editor validation and autocomplete."
+    },
+    "outline_material_name": {
+      "type": "string",
+      "minLength": 1,
+      "default": "MI_Char_Outline",
+      "description": "Material slot name created and assigned to all inverted-hull outline faces."
+    },
+    "width_unit": {
+      "type": "string",
+      "enum": ["cm", "m"],
+      "default": "cm",
+      "description": "Target Blender scene unit scale for widths authored in centimeters: 'cm' (1.0x for UE5 cm rigs exported at --fbx-scale 0.01) or 'm' (0.01x for standard Blender meter rigs exported at --fbx-scale 1.0)."
+    },
+    "weld_tolerance": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "default": 0.01,
+      "description": "Spatial quantization bucket size (in Blender scene units) used to weld coincident vertices across split UV seams and hard edges."
+    },
+    "seam_tuck": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Optional inward offset along the welded normal applied to masked/zero-width vertices to prevent z-fighting."
+    },
+    "default_width": {
+      "type": "number",
+      "minimum": 0.0,
+      "default": 0.0,
+      "description": "Fallback outline extrusion width (in cm before width_unit scaling) for material slots not explicitly listed in 'slots' or 'exclude_slots'."
+    },
+    "exclude_slots": {
+      "type": "array",
+      "default": [],
+      "description": "Material slot names or integer indices completely excluded from outline generation (e.g. eyes, translucent visors, cutout eyelashes).",
+      "items": {
+        "type": ["string", "integer"]
+      }
+    },
+    "slots": {
+      "type": "object",
+      "default": {},
+      "description": "Per-material-slot outline extrusion specs keyed by material slot name or stringified slot index.",
+      "additionalProperties": {
+        "$ref": "#/$defs/slotOutlineSpec"
+      }
+    },
+    "mask_bone_prefixes": {
+      "type": "array",
+      "default": ["Eyelid", "EyeLid", "Lip", "Mouth", "Teeth", "Tongue"],
+      "description": "Vertex group / bone name prefixes whose weights smoothly attenuate outline extrusion to zero (prevents facial/mouth outline artifacts).",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bone_mask_min_weight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.02,
+      "description": "Cumulative masked bone weight at or below which full outline thickness (1.0) is retained (must satisfy 0 <= bone_mask_min_weight < bone_mask_full_weight)."
+    },
+    "bone_mask_full_weight": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.14,
+      "description": "Cumulative masked bone weight at or above which outline thickness is fully attenuated to 0.0 (must exceed bone_mask_min_weight)."
+    },
+    "boundary_mask_slots": {
+      "type": "array",
+      "default": [],
+      "description": "Material slot names or indices where open mesh boundary edges (e.g. eye sockets, neck/wrist hems) receive BFS hop thickness attenuation.",
+      "items": {
+        "type": ["string", "integer"]
+      }
+    },
+    "boundary_hop_ramp": {
+      "type": "array",
+      "default": [0.0, 0.0, 0.2, 0.6],
+      "description": "Outline thickness multipliers in [0.0, 1.0] indexed by BFS edge-hop distance from open boundary vertices (hops beyond the array length use 1.0).",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "exclude_small_islands": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional filter excluding small disconnected interior mesh islands (such as loose teeth/tongue/mouth geometry) from outline extrusion.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable small disconnected island exclusion."
+        },
+        "slots": {
+          "type": "array",
+          "default": [],
+          "description": "Material slot names or indices scanned for small disconnected islands.",
+          "items": {
+            "type": ["string", "integer"]
+          }
+        },
+        "max_verts": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 45,
+          "description": "Maximum vertex count for a disconnected component to be excluded as a small island."
+        },
+        "bone_prefixes": {
+          "type": "array",
+          "default": ["Teeth", "Tongue", "Mouth"],
+          "description": "Optional bone prefixes restricting island exclusion to components weighted to these bones."
+        }
+      }
+    },
+    "write_split_normals": {
+      "type": "boolean",
+      "default": true,
+      "description": "Write inverted welded smooth normals (-N_smooth) into outline custom split normals so UE5 -VertexNormalWS matches bone-skinned push direction."
+    },
+    "write_vertex_color": {
+      "type": "boolean",
+      "default": true,
+      "description": "Write normalized outline thickness weight into VertexColor.R (and rest-pose smooth normal into GBA) for optional UE5 WPO scaling."
+    },
+    "color_attribute_name": {
+      "type": "string",
+      "minLength": 1,
+      "default": "Attribute",
+      "description": "Blender vertex color attribute name written when write_vertex_color is true."
+    },
+    "preserve_shape_keys": {
+      "type": "boolean",
+      "default": true,
+      "description": "Preserve all Blender Shape Keys / Morph Targets (VRChat visemes, ARKit blendshapes) on the base mesh and transfer their deltas onto the extruded inverted-hull outline shell."
+    }
+  },
+  "$defs": {
+    "slotOutlineSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-slot outline extrusion thickness and vertex color weight.",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 0.0,
+          "default": 0.0,
+          "description": "Outline extrusion width authored in centimeters (scaled by width_unit)."
+        },
+        "weight_r": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Optional normalized outline weight in [0.0, 1.0] written into VertexColor.R for optional UE5 WPO scaling."
+        },
+        "outline_material": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional per-slot outline material slot name overriding top-level outline_material_name (emitted by extract_unity_mat_preset.py --per-slot-outlines)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "outline_material_name": "MI_Furry_Outline",
+  "width_unit": "cm",
+  "weld_tolerance": 0.01,
+  "seam_tuck": 0.0,
+  "default_width": 0.0,
+  "exclude_slots": ["MI_Furry_Eyes", "MI_Furry_Visor"],
+  "slots": {
+    "MI_Furry_BodyFur": { "width": 0.21, "weight_r": 1.0 },
+    "MI_Furry_FluffMane": { "width": 0.21, "weight_r": 1.0 },
+    "MI_Furry_LeatherMetal": { "width": 0.21, "weight_r": 1.0 },
+    "MI_Furry_ClothScarf": { "width": 0.15, "weight_r": 0.71429 }
+  },
+  "mask_bone_prefixes": [
+    "Snout",
+    "Muzzle",
+    "Eyelid",
+    "EyeLid",
+    "Jaw",
+    "Lip",
+    "Mouth",
+    "Teeth",
+    "Tongue"
+  ],
+  "bone_mask_min_weight": 0.02,
+  "bone_mask_full_weight": 0.14,
+  "boundary_mask_slots": ["MI_Furry_BodyFur"],
+  "boundary_hop_ramp": [0.0, 0.0, 0.2, 0.6],
+  "exclude_small_islands": {
+    "enabled": true,
+    "slots": ["MI_Furry_BodyFur"],
+    "max_verts": 45,
+    "bone_prefixes": ["Teeth", "Tongue", "Mouth", "Jaw"]
+  },
+  "write_split_normals": true,
+  "write_vertex_color": true,
+  "color_attribute_name": "Attribute"
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "description": "Booth anime character archetype preset (lilToon 1.x/2.x -> CrossShade-UE5: 2-band RGB toon, cutout eyelashes, two-sided opaque skirt, metallic trim PBR boost, translucent MatCap glasses, and base-color-tinted soft anime ink).",
+  "material_dir": "/Game/Characters/BoothAnime/Materials",
+  "texture_dir": "/Game/Characters/BoothAnime/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "masked": "M_CrossShade_Masked",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Booth_Face": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Booth_Face_Bc",
+        "N": "T_Booth_Flat_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 0.0,
+        "MetallicValue": 0.0,
+        "RoughnessValue": 0.72,
+        "NormalStrength": 0.0,
+        "PBRMix": 0.06,
+        "ShadowBorder": 0.45,
+        "ShadowBlur": 0.22,
+        "ShadowStrength": 0.85,
+        "UsePreStepAO": 0.0,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.76, 0.64, 0.62, 1.0],
+        "ShadowBorderColor": [0.92, 0.56, 0.44, 1.0],
+        "FallbackLightDir": [-0.3, 0.72, 0.62, 0.0]
+      }
+    },
+    "MI_Booth_Body": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Booth_Body_Bc",
+        "MRO": "T_Booth_Body_MRO",
+        "N": "T_Booth_Body_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "NormalStrength": 0.75,
+        "PBRMix": 0.1,
+        "ShadowBorder": 0.48,
+        "ShadowBlur": 0.16,
+        "ShadowStrength": 1.0,
+        "Shadow2ndBorder": 0.18,
+        "Shadow2ndBlur": 0.1,
+        "Shadow2ndStrength": 0.55,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.25,
+        "AOShiftMax": 0.85,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.64, 0.66, 0.78, 1.0],
+        "ShadowBorderColor": [0.85, 0.52, 0.46, 1.0],
+        "Shadow2ndColor": [0.38, 0.4, 0.56, 1.0]
+      }
+    },
+    "MI_Booth_Hair": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Booth_Hair_Bc",
+        "MRO": "T_Booth_Hair_MRO",
+        "N": "T_Booth_Hair_N",
+        "MatCap": "T_Booth_Hair_MatCap"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "NormalStrength": 0.8,
+        "PBRMix": 0.1,
+        "ShadowBorder": 0.48,
+        "ShadowBlur": 0.14,
+        "ShadowStrength": 1.0,
+        "Shadow2ndBorder": 0.18,
+        "Shadow2ndBlur": 0.12,
+        "Shadow2ndStrength": 0.5,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.25,
+        "AOShiftMax": 0.8,
+        "RimStrength": 0.35,
+        "RimWidth": 0.38,
+        "RimSharpness": 0.72,
+        "RimLightMask": 0.85,
+        "MatCapAdd": 0.28,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.58, 0.62, 0.78, 1.0],
+        "ShadowBorderColor": [0.82, 0.48, 0.46, 1.0],
+        "Shadow2ndColor": [0.36, 0.38, 0.55, 1.0],
+        "RimColor": [1.0, 0.96, 0.92, 1.0],
+        "MatCapColor": [1.0, 0.98, 1.0, 1.0]
+      }
+    },
+    "MI_Booth_Eyelashes": {
+      "master": "masked",
+      "textures": {
+        "Bc": "T_Booth_Eyelashes_Bc"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "AlphaCutoff": 0.45,
+        "UseMRO": 0.0,
+        "PBRMix": 0.05,
+        "ShadowBorder": 0.45,
+        "ShadowBlur": 0.18,
+        "ShadowStrength": 0.9,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.52, 0.48, 0.58, 1.0],
+        "ShadowBorderColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    "MI_Booth_Eyes": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Booth_Eyes_Bc",
+        "E": "T_Booth_Eyes_E"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 0.0,
+        "PBRMix": 0.08,
+        "ShadowBorder": 0.4,
+        "ShadowBlur": 0.25,
+        "ShadowStrength": 0.75,
+        "EmissionStrength": 0.25,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.72, 0.72, 0.82, 1.0],
+        "EmissionColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    "MI_Booth_SkirtTwoSided": {
+      "master": "masked",
+      "textures": {
+        "Bc": "T_Booth_Skirt_Bc",
+        "N": "T_Booth_Skirt_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "AlphaCutoff": 0.0,
+        "UseMRO": 0.0,
+        "MetallicValue": 0.0,
+        "RoughnessValue": 0.78,
+        "NormalStrength": 0.65,
+        "PBRMix": 0.1,
+        "ShadowBorder": 0.46,
+        "ShadowBlur": 0.18,
+        "ShadowStrength": 1.0,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.58, 0.6, 0.74, 1.0],
+        "ShadowBorderColor": [0.68, 0.56, 0.62, 1.0]
+      }
+    },
+    "MI_Booth_MetalTrim": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Booth_MetalTrim_Bc",
+        "MRO": "T_Booth_MetalTrim_MRO",
+        "N": "T_Booth_MetalTrim_N",
+        "MatCap": "T_Booth_Metal_MatCap"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "NormalStrength": 1.0,
+        "PBRMix": 0.15,
+        "MetallicPBRBoost": 0.4,
+        "ShadowBorder": 0.45,
+        "ShadowBlur": 0.15,
+        "ShadowStrength": 1.0,
+        "RimStrength": 0.22,
+        "RimWidth": 0.32,
+        "RimSharpness": 0.7,
+        "RimLightMask": 0.8,
+        "MatCapAdd": 0.2,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.5, 0.54, 0.66, 1.0],
+        "RimColor": [0.95, 0.97, 1.0, 1.0],
+        "MatCapColor": [1.0, 0.98, 0.94, 1.0]
+      }
+    },
+    "MI_Booth_Glasses": {
+      "master": "visor",
+      "textures": {
+        "Bc": "T_Booth_Glasses_Bc",
+        "MatCap": "T_Booth_Glasses_MatCap"
+      },
+      "scalars": {
+        "OpacityVal": 0.35,
+        "MatCapAddToLight": 0.75,
+        "FresnelRimStrength": 0.32,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [0.88, 0.96, 1.0, 1.0],
+        "FresnelColor": [0.8, 0.95, 1.0, 1.0]
+      }
+    },
+    "MI_Booth_Outline": {
+      "master": "outline",
+      "textures": {
+        "Bc": "T_Booth_Body_Bc"
+      },
+      "scalars": {
+        "OutlineTintMix": 0.75,
+        "OutlineTintDarken": 0.35,
+        "OutlineEmission": 0.0
+      },
+      "vectors": {
+        "OutlineColor": [0.06, 0.04, 0.08, 1.0]
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "description": "VRChat cyber/armor/mecha archetype preset (Mochie Standard & Unity Standard PBR -> CrossShade-UE5: Realistic PBR armor plates with subtle cyan rim, high-metallic chrome trim with additive MatCap sheen, HDR cyan neon circuits, holographic visor, and wrapped matte undersuit).",
+  "material_dir": "/Game/Characters/CyberMecha/Materials",
+  "texture_dir": "/Game/Characters/CyberMecha/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "masked": "M_CrossShade_Masked",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Cyber_ArmorPlate": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Cyber_ArmorPlate_Bc",
+        "MRO": "T_Cyber_ArmorPlate_MRO",
+        "N": "T_Cyber_ArmorPlate_N"
+      },
+      "scalars": {
+        "ShadingMode": 6.0,
+        "PBRMix": 1.0,
+        "UseMRO": 1.0,
+        "MetallicScale": 1.0,
+        "RoughnessScale": 1.0,
+        "NormalStrength": 1.0,
+        "RimStrength": 0.28,
+        "RimWidth": 0.35,
+        "RimSharpness": 0.55,
+        "RimLightMask": 0.5,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "RimColor": [0.18, 0.85, 1.0, 1.0],
+        "FallbackLightDir": [-0.3, 0.72, 0.62, 0.0]
+      }
+    },
+    "MI_Cyber_ChromeTrim": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Cyber_ChromeTrim_Bc",
+        "N": "T_Cyber_ChromeTrim_N",
+        "MatCap": "T_Cyber_Chrome_MatCap"
+      },
+      "scalars": {
+        "ShadingMode": 6.0,
+        "PBRMix": 1.0,
+        "UseMRO": 0.0,
+        "MetallicValue": 0.95,
+        "RoughnessValue": 0.15,
+        "NormalStrength": 0.8,
+        "MatCapAdd": 0.25,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [0.94, 0.97, 1.0, 1.0],
+        "MatCapColor": [0.85, 0.94, 1.0, 1.0]
+      }
+    },
+    "MI_Cyber_NeonCircuit": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Cyber_NeonCircuit_Bc",
+        "MRO": "T_Cyber_NeonCircuit_MRO",
+        "N": "T_Cyber_NeonCircuit_N",
+        "E": "T_Cyber_NeonCircuit_E"
+      },
+      "scalars": {
+        "ShadingMode": 6.0,
+        "PBRMix": 1.0,
+        "UseMRO": 1.0,
+        "NormalStrength": 1.0,
+        "EmissionStrength": 2.5,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "EmissionColor": [0.08, 0.88, 1.0, 1.0]
+      }
+    },
+    "MI_Cyber_HologramVisor": {
+      "master": "visor",
+      "textures": {
+        "Bc": "T_Cyber_Visor_Bc",
+        "MatCap": "T_Cyber_Visor_MatCap"
+      },
+      "scalars": {
+        "OpacityVal": 0.55,
+        "MatCapAddToLight": 0.8,
+        "FresnelRimStrength": 0.65,
+        "OverallBrightness": 1.1
+      },
+      "vectors": {
+        "TintColor": [0.12, 0.82, 1.0, 1.0],
+        "FresnelColor": [0.3, 0.95, 1.0, 1.0]
+      }
+    },
+    "MI_Cyber_UnderSuit": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Cyber_UnderSuit_Bc",
+        "MRO": "T_Cyber_UnderSuit_MRO",
+        "N": "T_Cyber_UnderSuit_N"
+      },
+      "scalars": {
+        "ShadingMode": 2.0,
+        "PBRMix": 0.2,
+        "UseMRO": 1.0,
+        "NormalStrength": 0.85,
+        "WrappedWrap": 0.65,
+        "WrappedGradStart": 0.05,
+        "WrappedGradEnd": 0.6,
+        "ShadowStrength": 1.0,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.42, 0.45, 0.54, 1.0]
+      }
+    }
+  }
+}

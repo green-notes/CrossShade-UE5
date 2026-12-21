@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_Name: LilToonLashesCutout
+  m_Shader: {fileID: 4800000, guid: 85d6126cae43b6847aff4b13f4adb8ec, type: 3}
+  m_ValidKeywords: []
+  m_CustomRenderQueue: 2450
+  stringTagMap:
+    RenderType: TransparentCutout
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 70000000000000000000000000000001, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints:
+    - _lilToonVersion: 40
+    - _TransparentMode: 1
+    - _Cull: 0
+    - _UseShadow: 1
+    - _UseOutline: 0
+    m_Floats:
+    - _AsUnlit: 0.0
+    - _Cutoff: 0.4
+    - _ShadowBorder: 0.5
+    - _ShadowBlur: 0.12
+    - _ShadowStrength: 0.85
+    - _ShadowBorderRange: 0.0
+    m_Colors:
+    - _Color: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    - _ShadowColor: {r: 0.65, g: 0.62, b: 0.72, a: 1.0}

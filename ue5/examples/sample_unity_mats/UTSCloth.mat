@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_Name: UTSCloth
+  m_Shader: {fileID: 4800000, guid: 30000000000000000000000000000000, type: 3}
+  m_ValidKeywords: []
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 30000000000000000000000000000001, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 2800000, guid: 30000000000000000000000000000002, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints:
+    - _TransparentEnabled: 0
+    - _ClippingMode: 0
+    - _Is_NormalMapToBase: 1
+    - _RimLight: 1
+    - _LightDirection_MaskOn: 1
+    - _Is_BlendBaseColor: 1
+    m_Floats:
+    - _BumpScale: 0.6
+    - _BaseColor_Step: 0.52
+    - _BaseShade_Feather: 0.05
+    - _ShadeColor_Step: 0.18
+    - _1st2nd_Shades_Feather: 0.04
+    - _RimLight_InsideMask: 0.45
+    - _RimLight_Power: 0.6
+    - _RimLight_FeatherOff: 0
+    - _Outline_Width: 1.6
+    m_Colors:
+    - _BaseColor: {r: 1.0, g: 1.0, b: 1.0, a: 1.0}
+    - _1st_ShadeColor: {r: 0.72, g: 0.74, b: 0.82, a: 1.0}
+    - _2nd_ShadeColor: {r: 0.48, g: 0.50, b: 0.62, a: 1.0}
+    - _RimLightColor: {r: 0.92, g: 0.95, b: 1.0, a: 1.0}
+    - _Outline_Color: {r: 0.05, g: 0.05, b: 0.07, a: 1.0}
+    - _Emissive_Color: {r: 0.0, g: 0.0, b: 0.0, a: 1.0}

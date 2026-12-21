@@ -1,0 +1,61 @@
+# CrossShade-UE5
+
+> Clean-room, MIT-licensed Unreal Engine 5 (`5.0–5.9`, Legacy & Native Substrate, incl. UE 5.4 `PCD3D_SM5` inline cook) stylized & hybrid-PBR shader builder, Blender 4.x/5.2.3 LTS watertight inverted-hull outline generator, and multi-shader Unity/VRChat `.mat` preset conversion toolkit with zero engine edits, zero third-party Python dependencies, and zero static-switch permutations.
+
+## 4 Zero-Permutation UE 5.0–5.9 Master Materials (Legacy & Substrate; Verified UE 5.4.4 SM5 & UE 5.9.0)
+
+- `M_CrossShade_Surface` (`BLEND_Opaque`, `TwoSided=False`, `0` static switches; Legacy `MSM_DefaultLit` or Substrate `SubstrateMetalnessToDiffuseAlbedoF0 -> SubstrateSlabBSDF -> MP_FRONT_MATERIAL`; `77.1 KB` UE 5.4.4 SM5 `.uexp`): branchless `ShadingMode` (`0` TextureRamp, `1` Multilayer Math + 2nd & 3rd shadow bands, `2` Wrapped, `3` Skin subsurface wrap, `5` Flat, `6` Realistic PBR, `7` Cloth velvet sheen), RGB `ShadowColor`/`ShadowBorderColor`, pre-step AO, `UseMRO` scalar fallback, Rim & Antipodean Rim, upright Z-up MatCap, Emission.
+- `M_CrossShade_Masked` (`BLEND_Masked`, `TwoSided=True`, `0` static switches; Legacy `MSM_DefaultLit` or Substrate `SubstrateSlabBSDF -> MP_FRONT_MATERIAL`; `129.0 KB` UE 5.4.4 SM5 `.uexp`): reuses all 7 surface curves with per-instance `AlphaCutoff` (`(Bc.A - AlphaCutoff) + 0.5 -> MP_OPACITY_MASK`; `0.0` = two-sided opaque) and `MaterialExpressionTwoSidedSign` backface lighting.
+- `M_CrossShade_Visor` (`BLEND_Translucent`, `TwoSided=False`, `0` static switches; Legacy `MSM_Unlit` or Substrate premultiplied `SubstrateUnlitBSDF -> MP_FRONT_MATERIAL`; `22.9 KB` UE 5.4.4 SM5 `.uexp`): left-handed Z-up spherical MatCap (`cross(V, Up)`, top-down `V`-flip, zenith/nadir pole NaN guard) + Fresnel rim glass.
+- `M_CrossShade_Outline` (`BLEND_Opaque`, `TwoSided=False`, `0` static switches; Legacy `MSM_Unlit` or Substrate `SubstrateUnlitBSDF -> MP_FRONT_MATERIAL`; `17.1 KB` UE 5.4.4 SM5 `.uexp`): solid, base-tinted (`OutlineTintMix`), and emissive (`OutlineEmission`) pre-extruded hulls + optional GUI WPO snippet (`OPTIONAL_OUTLINE_WPO`).
+- **Engine Compatibility & `"material_backend"` (`"auto" | "legacy" | "substrate"`, default `"auto"`):** Live-verified on **UE 5.4.4** (`PCD3D_SM5` inline cook: `~246.1 KB` / `246,057` B across all 4 Masters; MIs `0.6–3.9 KB`, `0` embedded shaders, `0` `ShaderArchive` deps) and **UE 5.9.0** (Native Substrate `r.Substrate=1` and Legacy `r.Substrate=0`, `0` errors/warnings/static switches), with UE 5.5–5.8 parity and UE 5.0–5.3 backward compatibility via automatic `SkyAtmosphereLightIlluminance` + Python 3.9 syntax support.
+
+## Supported Unity / VRChat Source Shaders (`--shader {auto,poiyomi,liltoon,uts,scss,mochie,standard}`)
+
+- Poiyomi Toon 9.3 / 10.x, lilToon 1.x / 2.x (incl. `lts_o` / `lts_cutout*` GUIDs), UTS2 / UTS3 (`mm -> cm` outline scale), Silent's Cel Shading Shader (SCSS), Mochie Uber & Mochie Standard, Unity Built-in Standard & URP Lit, plus lightweight `--shader auto` detection for XSToon 3.0 and Arktoon.
+- Automatically routes Cutout (`AlphaCutoff`) and Two-Sided Opaque (`_Cull == 0`, `AlphaCutoff = 0.0`) materials to `M_CrossShade_Masked`, translucent glass to `M_CrossShade_Visor`, and single-sided opaque to `M_CrossShade_Surface`.
+
+## CLI Commands & Entrypoints
+
+Install CLI entrypoints with `pip install git+https://github.com/green-notes/CrossShade-UE5.git` (optional `[pillow]` extra) or run scripts directly with Python 3.10+ stdlib:
+
+- Extract Unity `.mat` presets (`crossshade-extract` / `tools/extract_unity_mat_preset.py`; supports `--unity-project` auto `textures_to_import` + normal flip, `--pack-textures-dir` auto MRO packing, and `--per-slot-outlines`):
+  `python tools/extract_unity_mat_preset.py ue5/examples/sample_unity_mats/*.mat --shader auto --output preset.json --outline-output outline.json`
+- Pack linear `MRO` (`R=Metal, G=Rough, B=AO`) & flip OpenGL normal Y (`crossshade-pack-mro` / `tools/pack_mro.py`):
+  `python tools/pack_mro.py --metallic M.png --smoothness S.png --ao AO.png --output T_MRO.png`
+  `python tools/pack_mro.py --flip-normal-y Normal_GL.png --normal-output Normal_DX.png`
+- Build watertight Blender 4.x / 5.2.3 LTS inverted-hull outline mesh (`blender/build_inverted_hull_outline.py`, preserves Shape Keys / VRChat visemes / ARKit blendshapes by default via `preserve_shape_keys: true`):
+  `blender --background --python blender/build_inverted_hull_outline.py -- --input char.blend --output char_out.fbx --config outline.json --width-unit cm --fbx-scale 0.01`
+- Validate preset outside UE5 & build materials inside UE 5.0–5.9 (`ue5/build_materials.py`; supports `--material-backend {auto,legacy,substrate}`; omit `-nullrhi` on headless runs):
+  `python ue5/build_materials.py --config preset.json --dry-run`
+  `UnrealEditor-Cmd.exe MyProject.uproject -ExecutePythonScript="ue5/build_materials.py --config preset.json" -stdout -utf8output -unattended -nop4`
+- Audit cooked UE 5.4 `PCD3D_SM5` assets (`crossshade-audit-sm5` / `tools/audit_cooked_sm5.py`):
+  `python tools/audit_cooked_sm5.py --materials-dir Saved/Cooked/Windows/MyProject/Content/.../Materials --cooked-root Saved/Cooked/Windows/MyProject`
+- Run unit tests (zero external deps): `python -m unittest discover -s tests -v`
+
+## Critical UE 5.0–5.9 Invariants
+
+- **Zero static switches** on all 4 Masters and all Material Instances across both Legacy and Substrate backends; evaluate `fwidth()` unconditionally before branch selection.
+- **Automatic `r.Substrate` detection (`"material_backend": "auto"`)**: inspects `r.Substrate` at runtime; wires `SubstrateSlabBSDF` / premultiplied `SubstrateUnlitBSDF` (`EmissiveColor` + `TransmittanceColor`, no `SubstrateWeight` on `BLEND_TRANSLUCENT`) to `MP_FRONT_MATERIAL` when `r.Substrate=1`, or `MSM_DefaultLit` / `MSM_Unlit` when `r.Substrate=0`.
+- **UE 5.0–5.3 backward compatibility**: falls back automatically from `SkyAtmosphereLightIlluminanceOnGround` (UE 5.4+) to `SkyAtmosphereLightIlluminance(light_index=0)` (UE 5.0–5.3) and avoids Python 3.10+ runtime syntax for UE 5.1–5.3's bundled Python 3.9.
+- **`EyeAdaptationInverse` Python pin rule**: pass destination pin `""` (empty string) to `connect_material_expressions` across UE 5.0–5.9; `"LightValue"` silently returns `False` on UE 5.4–5.9.
+- **`MP_WorldPositionOffset` hidden in Editor Python**: pre-extrude outlines in Blender; use `OPTIONAL_OUTLINE_WPO` in Material Editor GUI only if dynamic distance scaling is needed.
+- **`VT=False` & `/Engine/` defaults**: keep `virtual_texture_streaming = False` for SM5 non-VT targets and reference built-in `/Engine/` default textures only.
+- **Safe `UseMRO = 0.0` default**: prevents `/Engine/EngineMaterials/BaseFlattenLinearColor` `(0.5, 0.5, 0.5)` from creating accidental semi-metallic surfaces when no `MRO` map is bound.
+- **Unity OpenGL (`+Y`) vs UE5 DirectX (`-Y`) normals**: set `"flip_green_channel": true` in `textures_to_import` or run `pack_mro.py --flip-normal-y`.
+
+## Documentation, Agent Playbooks & Schemas
+
+- [README.md](README.md) / [README.ja.md](README.ja.md): Human-friendly English & Japanese overview, live UE5 CC0 character showcase (`docs/images/ue5-character-demo.png`), quickstart & FAQ
+- [docs/reference.md](docs/reference.md): Full technical & agent reference (shader conversion matrix, UE 5.0–5.9 Legacy/Substrate matrix, verified UE 5.4.4 SM5 `.uexp` sizes & UE 5.9.0 PS instruction counts, complete parameter reference, repository tree)
+- [docs/vrchat-booth-guide.md](docs/vrchat-booth-guide.md) / [docs/vrchat-booth-guide.ja.md](docs/vrchat-booth-guide.ja.md): English & Japanese VRChat & BOOTH porting cookbook, CC0 test avatars, `ue5/examples/vrchat_booth/` templates, MRO recipes, `m`/`cm` scale cheat sheet, viseme preservation
+- [SECURITY.md](SECURITY.md): Private vulnerability reporting & stdlib/PNG security design notes
+- [docs/architecture.md](docs/architecture.md): Shading math, hybrid Deferred PBR & Substrate BSDF split, `M_CrossShade_Masked`, LH Z-up MatCap, welded hulls, `.mat` normalization
+- [docs/sm5-inline-cooking.md](docs/sm5-inline-cooking.md): `DefaultEngine.ini`/`DefaultGame.ini` SM5 inline cook settings, exact `.uexp` footprints, cook audit
+- [docs/troubleshooting.md](docs/troubleshooting.md): Symptom -> root cause -> fix index for UE 5.0–5.9 (SM5, Substrate/Legacy backends, `-nullrhi`, Python pins, normals, MRO, MatCaps, Blender outlines, cutouts)
+- [AGENTS.md](AGENTS.md): Repository rules, HLSL sync invariant, and validation commands for coding agents
+- [skills/crossshade-ue5/SKILL.md](skills/crossshade-ue5/SKILL.md): Portable step-by-step Unity/VRChat -> UE 5.0–5.9 porting playbook for AI agents
+- [schemas/preset.schema.json](schemas/preset.schema.json): JSON Schema (Draft 2020-12) for UE 5.0–5.9 material presets (`ue5/build_materials.py`, incl. `material_backend`)
+- [schemas/outline_config.schema.json](schemas/outline_config.schema.json): JSON Schema (Draft 2020-12) for Blender outline configs (`blender/build_inverted_hull_outline.py`)
+- [CONTRIBUTING.md](CONTRIBUTING.md): Development workflow, clean-room policy, and adding new shader profiles
+- [CHANGELOG.md](CHANGELOG.md): Release history

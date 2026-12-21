@@ -1,0 +1,64 @@
+name: Feature Request
+description: Suggest a new Unity/VRChat shader profile, shader option, or CLI capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to improve CrossShade-UE5? **English and Japanese (英語・日本語 OK)** requests are both welcome. Remember that CrossShade-UE5 is strictly clean-room (zero static switches across Unreal Engine 5.0–5.9 Legacy & Substrate masters, zero proprietary shader source code).
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature Area
+      options:
+        - "New Unity / VRChat Shader Profile (tools/extract_unity_mat_preset.py)"
+        - "UE 5 (5.0–5.9) Master Material / HLSL / Substrate (ue5/)"
+        - "Blender Inverted-Hull Outline Builder (blender/)"
+        - "MRO Packer / SM5 Cook Auditor (tools/)"
+        - "Documentation / Examples"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Target UE5 / Blender / Source Shader Context
+      description: Versions, material backend (Legacy / Substrate), and target RHI/SM5/SM6 environment this feature is intended for.
+      placeholder: "e.g. UE 5.9.0 (Substrate) / UE 5.4.4 (PCD3D_SM5), Blender 5.2.3 LTS, lilToon 2.x / Poiyomi 10.x"
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What workflow or visual style are you trying to achieve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired CLI flags, preset schema fields, or material behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: property_snippet
+    attributes:
+      label: Example Serialized `.mat` Properties or Preset Snippet (Optional)
+      description: If requesting a shader profile, include public YAML property names (`m_SavedProperties`, `m_ValidKeywords`) or a minimal synthetic example — never proprietary shader source code.
+      render: yaml
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: clean_room
+    attributes:
+      label: Clean-Room & Scope Check
+      options:
+        - label: This request does not require copying proprietary shader source code or third-party game/avatar assets.
+          required: true

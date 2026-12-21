@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossshade-ue5"
+version = "1.0.0"
+description = "Zero-static-switch stylized & hybrid-PBR shaders for Unreal Engine 5 (5.0-5.9, Legacy & Substrate), Unity/VRChat/BOOTH .mat preset converter (Poiyomi, lilToon, UTS, SCSS, Mochie, Standard/URP), linear MRO texture packer, and Blender watertight inverted-hull outline tools."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+keywords = [
+    "unreal-engine-5",
+    "ue5",
+    "substrate",
+    "hlsl",
+    "toon-shader",
+    "cel-shading",
+    "matcap",
+    "inverted-hull",
+    "blender",
+    "poiyomi",
+    "liltoon",
+    "uts",
+    "scss",
+    "mochie",
+    "vrchat",
+    "shader-model-5",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+]
+
+[project.optional-dependencies]
+pillow = ["Pillow>=10.0"]
+
+[project.scripts]
+crossshade-extract = "tools.extract_unity_mat_preset:main"
+crossshade-pack-mro = "tools.pack_mro:main"
+crossshade-audit-sm5 = "tools.audit_cooked_sm5:main"
+
+[project.urls]
+Homepage = "https://github.com/green-notes/CrossShade-UE5"
+Repository = "https://github.com/green-notes/CrossShade-UE5"
+Issues = "https://github.com/green-notes/CrossShade-UE5/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tools*"]

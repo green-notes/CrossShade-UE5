@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_Name: VisorGlass
+  m_Shader: {fileID: 4800000, guid: 10000000000000000000000000000000, type: 3}
+  m_ValidKeywords:
+  - POI_MATCAP0
+  m_CustomRenderQueue: 3000
+  stringTagMap:
+    RenderType: Transparent
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 60000000000000000000000000000001, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Matcap:
+        m_Texture: {fileID: 2800000, guid: 60000000000000000000000000000002, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Mode: 3
+    - _MatCapEnable: 1
+    - _MatcapAddToLight: 0.65
+    - _EnableOutlines: 0
+    m_Colors:
+    - _Color: {r: 0.82, g: 0.94, b: 1.0, a: 0.72}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "description": "VRChat stylized furry character archetype preset (Poiyomi 9.3/10.x -> CrossShade-UE5: pre-step AO Multilayer Math body fur, Wrapped plush mane with grazing rim, glowing eyes, hybrid leather/metal PBR boost, upright MatCap visor dome, flat cloth scarf, and bold black comic ink outline).",
+  "material_dir": "/Game/Characters/StylizedFurry/Materials",
+  "texture_dir": "/Game/Characters/StylizedFurry/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "masked": "M_CrossShade_Masked",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Furry_BodyFur": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Furry_BodyFur_Bc",
+        "MRO": "T_Furry_BodyFur_MRO",
+        "N": "T_Furry_BodyFur_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "NormalStrength": 0.85,
+        "PBRMix": 0.1,
+        "MetallicPBRBoost": 0.0,
+        "ShadowBorder": 0.279,
+        "ShadowBlur": 0.359,
+        "ShadowStrength": 1.0,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.35,
+        "AOShiftMax": 1.0,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.54, 0.58, 0.7, 1.0],
+        "ShadowBorderColor": [0.84, 0.58, 0.5, 1.0],
+        "FallbackLightDir": [-0.3, 0.72, 0.62, 0.0]
+      }
+    },
+    "MI_Furry_FluffMane": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Furry_FluffMane_Bc",
+        "MRO": "T_Furry_FluffMane_MRO",
+        "N": "T_Furry_FluffMane_N"
+      },
+      "scalars": {
+        "ShadingMode": 2.0,
+        "UseMRO": 1.0,
+        "NormalStrength": 0.7,
+        "PBRMix": 0.1,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.3,
+        "AOShiftMax": 1.0,
+        "WrappedWrap": 0.75,
+        "WrappedGradStart": 0.05,
+        "WrappedGradEnd": 0.65,
+        "ShadowStrength": 1.0,
+        "RimStrength": 0.24,
+        "RimWidth": 0.42,
+        "RimSharpness": 0.45,
+        "RimLightMask": 0.65,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.56, 0.6, 0.72, 1.0],
+        "RimColor": [1.0, 0.96, 0.9, 1.0]
+      }
+    },
+    "MI_Furry_Eyes": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Furry_Eyes_Bc",
+        "MRO": "T_Furry_Eyes_MRO",
+        "E": "T_Furry_Eyes_E"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "UsePreStepAO": 0.0,
+        "PBRMix": 0.1,
+        "EmissionStrength": 0.25,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "EmissionColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    "MI_Furry_LeatherMetal": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Furry_LeatherMetal_Bc",
+        "MRO": "T_Furry_LeatherMetal_MRO",
+        "N": "T_Furry_LeatherMetal_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "UsePreStepAO": 0.0,
+        "NormalStrength": 1.0,
+        "PBRMix": 0.1,
+        "MetallicPBRBoost": 0.35,
+        "ShadowBorder": 0.35,
+        "ShadowBlur": 0.2,
+        "ShadowStrength": 1.0,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.5, 0.52, 0.62, 1.0]
+      }
+    },
+    "MI_Furry_Visor": {
+      "master": "visor",
+      "textures": {
+        "Bc": "T_Furry_Visor_Bc",
+        "MatCap": "T_Furry_Visor_MatCap"
+      },
+      "scalars": {
+        "OpacityVal": 0.72,
+        "MatCapAddToLight": 0.65,
+        "FresnelRimStrength": 0.3,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [0.85, 0.95, 1.0, 1.0],
+        "FresnelColor": [0.75, 0.94, 1.0, 1.0]
+      }
+    },
+    "MI_Furry_ClothScarf": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Furry_ClothScarf_Bc",
+        "MRO": "T_Furry_ClothScarf_MRO",
+        "N": "T_Furry_ClothScarf_N"
+      },
+      "scalars": {
+        "ShadingMode": 5.0,
+        "UseMRO": 1.0,
+        "UsePreStepAO": 0.0,
+        "NormalStrength": 0.35,
+        "PBRMix": 0.08,
+        "OverallBrightness": 0.95
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    "MI_Furry_Outline": {
+      "master": "outline",
+      "textures": {},
+      "scalars": {
+        "OutlineTintMix": 0.0,
+        "OutlineEmission": 0.0
+      },
+      "vectors": {
+        "OutlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    }
+  }
+}

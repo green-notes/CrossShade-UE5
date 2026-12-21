@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "description": "Poiyomi Realistic PBR preset (ShadingMode=6 -> 100% native UE 5.4 Deferred PBR + optional Rim, MatCap, Emission).",
+  "material_dir": "/Game/Characters/RealisticHero/Materials",
+  "texture_dir": "/Game/Characters/RealisticHero/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Real_BodyPBR": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Real_Body_Bc",
+        "MRO": "T_Real_Body_MRO",
+        "N": "T_Real_Body_N"
+      },
+      "scalars": {
+        "ShadingMode": 6.0,
+        "PBRMix": 1.0,
+        "UseMRO": 1.0,
+        "MetallicScale": 1.0,
+        "RoughnessScale": 1.0,
+        "NormalStrength": 1.0,
+        "RimStrength": 0.12,
+        "RimWidth": 0.45,
+        "RimSharpness": 0.15,
+        "RimLightMask": 0.5
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "RimColor": [0.9, 0.95, 1.0, 1.0]
+      }
+    },
+    "MI_Real_ChromeTrim": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Real_Armor_Bc",
+        "N": "T_Real_Armor_N",
+        "MatCap": "T_Real_Chrome_MatCap"
+      },
+      "scalars": {
+        "ShadingMode": 6.0,
+        "PBRMix": 1.0,
+        "UseMRO": 0.0,
+        "MetallicValue": 0.95,
+        "RoughnessValue": 0.18,
+        "NormalStrength": 1.0,
+        "MatCapAdd": 0.25
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "MatCapColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    "MI_Real_EmissiveAccents": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Real_Tech_Bc",
+        "E": "T_Real_Tech_E"
+      },
+      "scalars": {
+        "ShadingMode": 6.0,
+        "PBRMix": 1.0,
+        "UseMRO": 0.0,
+        "MetallicValue": 0.1,
+        "RoughnessValue": 0.4,
+        "EmissionStrength": 1.5
+      },
+      "vectors": {
+        "EmissionColor": [0.15, 0.85, 1.0, 1.0]
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "description": "Generic 7-slot stylized toon character preset (Multilayer Math + Flat + Visor + Inverted-Hull Outline).",
+  "material_dir": "/Game/Characters/StylizedHero/Materials",
+  "texture_dir": "/Game/Characters/StylizedHero/Textures",
+  "require_no_virtual_textures": true,
+  "masters": {
+    "surface": "M_CrossShade_Surface",
+    "outline": "M_CrossShade_Outline",
+    "visor": "M_CrossShade_Visor"
+  },
+  "textures_to_import": [],
+  "materials": {
+    "MI_Char_Body": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Char_Body_Bc",
+        "MRO": "T_Char_Body_MRO",
+        "N": "T_Char_Flat_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "ShadowBorder": 0.279,
+        "ShadowBlur": 0.359,
+        "ShadowStrength": 1.0,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.3,
+        "AOShiftMax": 1.0,
+        "NormalStrength": 1.0,
+        "PBRMix": 0.1,
+        "MetallicPBRBoost": 0.0,
+        "EmissionStrength": 0.0,
+        "LightColorTintStrength": 0.22,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "ShadowColor": [0.6231937, 0.6231937, 0.6231937, 1.0],
+        "ShadowBorderColor": [0.6724432, 0.6724432, 0.6724432, 1.0],
+        "FallbackLightDir": [-0.3, 0.72, 0.62, 0.0]
+      }
+    },
+    "MI_Char_Hair": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Char_Hair_Bc",
+        "MRO": "T_Char_Hair_MRO",
+        "N": "T_Char_Flat_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "ShadowBorder": 0.279,
+        "ShadowBlur": 0.359,
+        "ShadowStrength": 1.0,
+        "UsePreStepAO": 1.0,
+        "AOShiftMin": 0.3,
+        "AOShiftMax": 1.0,
+        "NormalStrength": 1.0,
+        "PBRMix": 0.1,
+        "RimStrength": 0.18,
+        "RimWidth": 0.35,
+        "RimSharpness": 0.65,
+        "RimLightMask": 0.75,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "ShadowColor": [0.58, 0.60, 0.68, 1.0],
+        "ShadowBorderColor": [0.72, 0.65, 0.62, 1.0],
+        "RimColor": [1.0, 0.96, 0.88, 1.0]
+      }
+    },
+    "MI_Char_Eyes": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Char_Eyes_Bc",
+        "MRO": "T_Char_Eyes_MRO",
+        "N": "T_Char_Flat_N",
+        "E": "T_Char_Eyes_E"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "UsePreStepAO": 0.0,
+        "PBRMix": 0.1,
+        "EmissionStrength": 0.25,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {
+        "EmissionColor": [1.0, 1.0, 1.0, 1.0]
+      }
+    },
+    "MI_Char_LeatherMetal": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Char_Armor_Bc",
+        "MRO": "T_Char_Armor_MRO",
+        "N": "T_Char_Armor_N"
+      },
+      "scalars": {
+        "ShadingMode": 1.0,
+        "UseMRO": 1.0,
+        "UsePreStepAO": 0.0,
+        "NormalStrength": 1.0,
+        "PBRMix": 0.1,
+        "MetallicPBRBoost": 0.35,
+        "OverallBrightness": 1.05
+      },
+      "vectors": {}
+    },
+    "MI_Char_Visor": {
+      "master": "visor",
+      "textures": {
+        "Bc": "T_Char_Visor_Bc",
+        "MatCap": "T_Char_Visor_MatCap"
+      },
+      "scalars": {
+        "OpacityVal": 0.7451,
+        "MatCapAddToLight": 0.65,
+        "FresnelRimStrength": 0.28,
+        "OverallBrightness": 1.0
+      },
+      "vectors": {
+        "TintColor": [1.0, 1.0, 1.0, 1.0],
+        "FresnelColor": [0.75, 0.94, 1.0, 1.0]
+      }
+    },
+    "MI_Char_FlatCloth": {
+      "master": "surface",
+      "textures": {
+        "Bc": "T_Char_Cloth_Bc",
+        "MRO": "T_Char_Cloth_MRO",
+        "N": "T_Char_Cloth_N"
+      },
+      "scalars": {
+        "ShadingMode": 5.0,
+        "UseMRO": 1.0,
+        "UsePreStepAO": 0.0,
+        "NormalStrength": 0.35,
+        "PBRMix": 0.08,
+        "OverallBrightness": 0.95
+      },
+      "vectors": {}
+    },
+    "MI_Char_Outline": {
+      "master": "outline",
+      "textures": {},
+      "scalars": {
+        "OutlineTintMix": 0.0,
+        "OutlineEmission": 0.0
+      },
+      "vectors": {
+        "OutlineColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    }
+  }
+}

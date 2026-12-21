@@ -1,0 +1,28 @@
+{
+  "outline_material_name": "MI_Char_Outline",
+  "width_unit": "cm",
+  "weld_tolerance": 0.01,
+  "seam_tuck": 0.0,
+  "default_width": 0.0,
+  "exclude_slots": ["MI_Char_Eyes", "MI_Char_Visor"],
+  "slots": {
+    "MI_Char_Body": { "width": 0.21, "weight_r": 1.0 },
+    "MI_Char_Hair": { "width": 0.21, "weight_r": 1.0 },
+    "MI_Char_LeatherMetal": { "width": 0.21, "weight_r": 1.0 },
+    "MI_Char_FlatCloth": { "width": 0.15, "weight_r": 0.71429 }
+  },
+  "mask_bone_prefixes": ["Eyelid", "EyeLid", "Lip", "Mouth", "Teeth", "Tongue"],
+  "bone_mask_min_weight": 0.02,
+  "bone_mask_full_weight": 0.14,
+  "boundary_mask_slots": ["MI_Char_Body"],
+  "boundary_hop_ramp": [0.0, 0.0, 0.20, 0.60],
+  "exclude_small_islands": {
+    "enabled": true,
+    "slots": ["MI_Char_Body"],
+    "max_verts": 45,
+    "bone_prefixes": ["Teeth", "Tongue", "Mouth"]
+  },
+  "write_split_normals": true,
+  "write_vertex_color": true,
+  "color_attribute_name": "Attribute"
+}
